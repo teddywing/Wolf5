@@ -1,4 +1,7 @@
 #!/bin/sh
 
+SCRIPT_DIR="$(dirname "$0")"
+
+
 export EDITOR=vim 
-exec visidata contacts.db +:contacts::
+exec visidata "$SCRIPT_DIR"/contacts.db +:contacts::
