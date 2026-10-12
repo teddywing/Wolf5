@@ -2,6 +2,42 @@
 
 SCRIPT_DIR="$(dirname "$0")"
 
+XDG_DATA_HOME=${XDG_DATA_HOME:-"${HOME}/.local/share"}
+WOLF5_DATA_DIR=${WOLF5_DATA_DIR:-"${XDG_DATA_HOME}/wolf5"}
+WOLF5_DATABASE_FILE=${WOLF5_DATABASE_FILE:-"${WOLF5_DATA_DIR}/contacts.db"}
 
-export EDITOR=vim 
-exec visidata "$SCRIPT_DIR"/contacts.db +:contacts::
+
+init() {
+	# If database file already exists, do nothing.
+	if [ -f "$WOLF5_DATABASE_FILE" ]; then
+		return 0
+	fi
+
+	mkdir -p "$WOLF5_DATA_DIR"
+
+	sqlite3 "$WOLF5_DATABASE_FILE" <<-SQL
+		BEGIN TRANSACTION;
+
+		CREATE TABLE IF NOT EXISTS "contacts" (
+			id INTEGER PRIMARY KEY,
+			first_name TEXT,
+			last_name TEXT,
+			spoken_name TEXT,
+			email TEXT,
+			comments TEXT
+		);
+
+		COMMIT;
+	SQL
+}
+
+run() {
+	export EDITOR=vim 
+	exec visidata "$SCRIPT_DIR"/contacts.db +:contacts::
+}
+
+main() {
+	init
+}
+
+main "$@"
