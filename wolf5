@@ -1,5 +1,21 @@
 #!/bin/sh
 
+# Copyright (c) 2026  Teddy Wing
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+
 XDG_DATA_HOME=${XDG_DATA_HOME:-"${HOME}/.local/share"}
 WOLF5_DATA_DIR=${WOLF5_DATA_DIR:-"${XDG_DATA_HOME}/wolf5"}
 WOLF5_DATABASE_FILE=${WOLF5_DATABASE_FILE:-"${WOLF5_DATA_DIR}/contacts.db"}
