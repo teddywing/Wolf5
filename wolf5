@@ -27,6 +27,18 @@ WOLF5_DATABASE_FILE=${WOLF5_DATABASE_FILE:-"${WOLF5_DATA_DIR}/contacts.db"}
 export EDITOR="${EDITOR:-vim}"
 
 
+usage() {
+	cat <<EOF
+usage: wolf5
+   or: wolf5 init
+
+Generic options
+
+    -h, --help       Print this help
+    -V, --version    Print the program version
+EOF
+}
+
 init() {
 	# If database file already exists, do nothing.
 	if [ -f "$WOLF5_DATABASE_FILE" ]; then
@@ -57,6 +69,10 @@ run() {
 
 main() {
 	case "$1" in
+	-h|--help)
+		usage
+		exit 0
+		;;
 	-V|--version)
 		echo "$VERSION"
 		exit 0
